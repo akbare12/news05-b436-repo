@@ -186,7 +186,7 @@ def panel(d, box, story, hero=False):
 
 def world_map(d, box):
     x0, y0, x1, y1 = box; w, h = x1 - x0, y1 - y0
-    d.rectangle(box, fill=(222, 232, 236), outline=LINE, width=1)
+    d.rectangle(box, fill=(38, 74, 92), outline=LINE, width=1)
     blobs = [(0.04, 0.16, 0.30, 0.44), (0.20, 0.48, 0.32, 0.82), (0.44, 0.14, 0.62, 0.40),
              (0.46, 0.42, 0.62, 0.78), (0.60, 0.12, 0.92, 0.46), (0.76, 0.56, 0.94, 0.80)]
     for a, b, c, e in blobs:
@@ -199,23 +199,23 @@ def world_map(d, box):
         d.ellipse([px - 10, py - 10, px + 10, py + 10], fill=RED, outline=(255, 255, 255), width=2)
         t = str(num); f = F(SANSB, 11)
         d.text((px - d.textlength(t, font=f) / 2, py - 7), t, font=f, fill=(255, 255, 255))
-    d.text((x0 + 10, y1 - 24), "PINS 1-13 = ILLUSTRATED PANELS", font=F(SANSB, 10), fill=NAVY)
+    d.text((x0 + 10, y1 - 24), "PINS 1-13 = ILLUSTRATED PANELS", font=F(SANSB, 10), fill=(255, 255, 255))
 
 def render(out):
     img = Image.new("RGB", (W, H), PAPER); d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, W, 102], fill=NAVY)
-    d.rectangle([0, 102, W, 107], fill=GOLD)
-    d.text((22, 12), "SATURDAY · WORLD IN ONE PAGE", font=F(SANSB, 15), fill=GOLD)
-    d.text((20, 34), "5 DECEMBER 2026", font=F(SERIF, 52), fill=(255, 255, 255))
+    d.rectangle([0, 0, W, 102], fill=(232, 196, 110))
+    d.rectangle([0, 102, W, 107], fill=NAVY)
+    d.text((22, 12), "SATURDAY · WORLD IN ONE PAGE", font=F(SANSB, 15), fill=RED)
+    d.text((20, 34), "5 DECEMBER 2026", font=F(SERIF, 52), fill=NAVY)
     for i, ln in enumerate(["36 STORIES", "13 SCENES", "6 CONTINENTS"]):
-        f = F(SANSB, 17); d.text((W - 24 - d.textlength(ln, font=f), 14 + i * 26), ln, font=f, fill=(255, 255, 255))
+        f = F(SANSB, 17); d.text((W - 24 - d.textlength(ln, font=f), 14 + i * 26), ln, font=f, fill=NAVY)
     kw = (W - 32) / 7
     for i, (num, lab) in enumerate(KPIS):
         x = 16 + i * kw
-        d.rectangle([x + 2, 114, x + kw - 2, 158], fill=CARD, outline=LINE, width=1)
-        d.rectangle([x + 2, 114, x + kw - 2, 119], fill=[RED, NAVY, TEAL, GOLD][i % 4])
-        f = F(SERIF, 23); d.text((x + kw / 2 - d.textlength(num, font=f) / 2, 120), num, font=f, fill=INK)
-        f2 = F(SANSB, 8.5); d.text((x + kw / 2 - d.textlength(lab, font=f2) / 2, 146), lab, font=f2, fill=MUT)
+        d.rectangle([x + 2, 114, x + kw - 2, 158], fill=NAVY, outline=NAVY, width=1)
+        d.rectangle([x + 2, 114, x + kw - 2, 119], fill=[RED, GOLD, TEAL, (240, 240, 240)][i % 4])
+        f = F(SERIF, 23); d.text((x + kw / 2 - d.textlength(num, font=f) / 2, 120), num, font=f, fill=(255, 255, 255))
+        f2 = F(SANSB, 8.5); d.text((x + kw / 2 - d.textlength(lab, font=f2) / 2, 146), lab, font=f2, fill=(214, 220, 232))
     widths = [398, 332, 262]; x = 16
     for story, wd in zip(HEROES, widths):
         panel(d, (x, 166, x + wd, 366), story, hero=True); x += wd + 8
@@ -223,13 +223,13 @@ def render(out):
     for i, story in enumerate(CARDS):
         cx = 16 + (i % 5) * (cw + 8); cy = 374 + (i // 5) * 172
         panel(d, (cx, cy, cx + cw, cy + 164), story)
-    d.text((16, 722), "WHERE IT HAPPENED", font=F(SANSB, 13), fill=NAVY)
-    world_map(d, (16, 742, 408, 966))
-    d.text((424, 722), "ALSO ON SATURDAY — STORIES 14-36", font=F(SANSB, 13), fill=NAVY)
-    d.rectangle([424, 742, 1008, 966], fill=CARD, outline=LINE, width=1)
+    d.text((616, 722), "WHERE IT HAPPENED", font=F(SANSB, 13), fill=NAVY)
+    world_map(d, (616, 742, 1008, 966))
+    d.text((16, 722), "ALSO ON SATURDAY — STORIES 14-36", font=F(SANSB, 13), fill=NAVY)
+    d.rectangle([16, 742, 600, 966], fill=CARD, outline=LINE, width=1)
     for i, (num, txt, conf) in enumerate(ALSO):
         col, row = divmod(i, 12)
-        x = 434 + col * 292; y = 750 + row * 18
+        x = 26 + col * 292; y = 750 + row * 18
         d.ellipse([x, y + 1, x + 17, y + 18], fill=TEAL if col == 0 else NAVY)
         t = str(num); f = F(SANSB, 9.5)
         d.text((x + 8.5 - d.textlength(t, font=f) / 2, y + 3), t, font=f, fill=(255, 255, 255))
